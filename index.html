@@ -38,7 +38,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 #prev{touch-action:pan-y;cursor:grab}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;margin-top:10px}
 .side{position:sticky;top:12px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:static;padding:0}.side .stage{max-width:260px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 8px;transition:transform .22s ease}.side.hid{transform:translateY(-105%)}.side .stage{max-width:200px}.side .hint{display:none}.side .selbar{margin-top:8px}}
 .chip{font:500 15px/1.2 Roboto,system-ui,sans-serif;min-height:44px;padding:10px 14px;background:var(--card);color:var(--ink);border:0;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--corn);color:#302e2d}
 .chip:focus-visible,.sw:focus-visible,.tpl:focus-visible,.st:focus-visible{outline:4px solid var(--denim);outline-offset:3px}
@@ -319,6 +319,12 @@ const edit=f=>()=>{snap();f();sync()};
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='v-'+v);scrollTo(0,0)}
 function chipRow(id,items,isOn,set){const r=$(id);r.innerHTML='';items.forEach((nm,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=nm;
   b.setAttribute('aria-pressed',isOn(i));b.onclick=edit(()=>set(i));r.append(b)})}
+(()=>{const mq=matchMedia('(max-width:760px)'),sd=document.querySelector('#v-make .side');if(!sd)return;let last=scrollY,typing=false;
+  const set=h=>sd.classList.toggle('hid',mq.matches&&h);
+  addEventListener('scroll',()=>{const y=scrollY,d=y-last;if(Math.abs(d)<6)return;if(!typing)set(d>0&&y>sd.parentElement.offsetTop+40);last=y},{passive:true});
+  document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea')){typing=true;set(true)}});
+  document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea')){typing=false;last=scrollY}});
+  mq.addEventListener&&mq.addEventListener('change',()=>set(false))})();
 function swatches(){const r=$('o-p');r.innerHTML='';PK.forEach((k,i)=>{const P=A.pal[k],b=document.createElement('button');b.type='button';b.className='sw';b.title=P.name;b.setAttribute('aria-label','Кольори: '+P.name);
   b.setAttribute('aria-pressed',diy.p===i);b.style.background='linear-gradient(to right,'+P.dark+' 50%,'+P.accent+' 50%) left bottom/100% 34% no-repeat,'+P.light;b.onclick=edit(()=>{diy.p=i});r.append(b)})}
 function preview(){return mode==='tpl'?{...TPL[tplI],name:$('name').value,msg:$('msg').value,from:$('from').value}:{...diy,name:$('name').value,msg:$('msg').value,from:$('from').value}}
