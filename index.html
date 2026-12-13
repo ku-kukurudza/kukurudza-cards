@@ -35,10 +35,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .frame{box-shadow:0 calc(-1*var(--px)) 0 var(--line),0 var(--px) 0 var(--line),calc(-1*var(--px)) 0 0 var(--line),var(--px) 0 0 var(--line),calc(2*var(--px)) calc(2*var(--px)) 0 var(--px) var(--line)}
 .stage{position:relative;max-width:480px;width:100%;margin:0 auto}
 .stage canvas.c,.tpl canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;image-rendering:pixelated;background:#ddd}
-#prev{touch-action:none;cursor:grab}
+#prev{touch-action:pan-y;cursor:grab}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;margin-top:10px}
 .side{position:sticky;top:12px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:static;padding:0}.side .stage{max-width:300px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:static;padding:0}.side .stage{max-width:260px}}
 .chip{font:500 15px/1.2 Roboto,system-ui,sans-serif;min-height:44px;padding:10px 14px;background:var(--card);color:var(--ink);border:0;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--corn);color:#302e2d}
 .chip:focus-visible,.sw:focus-visible,.tpl:focus-visible,.st:focus-visible{outline:4px solid var(--denim);outline-offset:3px}
@@ -322,7 +322,7 @@ function chipRow(id,items,isOn,set){const r=$(id);r.innerHTML='';items.forEach((
 function swatches(){const r=$('o-p');r.innerHTML='';PK.forEach((k,i)=>{const P=A.pal[k],b=document.createElement('button');b.type='button';b.className='sw';b.title=P.name;b.setAttribute('aria-label','Кольори: '+P.name);
   b.setAttribute('aria-pressed',diy.p===i);b.style.background='linear-gradient(to right,'+P.dark+' 50%,'+P.accent+' 50%) left bottom/100% 34% no-repeat,'+P.light;b.onclick=edit(()=>{diy.p=i});r.append(b)})}
 function preview(){return mode==='tpl'?{...TPL[tplI],name:$('name').value,msg:$('msg').value,from:$('from').value}:{...diy,name:$('name').value,msg:$('msg').value,from:$('from').value}}
-function draw(){const x=$('prev').getContext('2d'),c=preview();still(x,c,true);if(mode!=='diy')return;
+function draw(){const x=$('prev').getContext('2d'),c=preview();$('prev').style.touchAction=(mode==='diy'&&sel!==-1)?'none':'pan-y';still(x,c,true);if(mode!=='diy')return;
   let b=null;if(sel==='title'){const g=titleG(diy);if(g)b=[g.box[0],g.box[1],g.box[2]-g.box[0],g.box[3]-g.box[1]]}
   else if(sel>=0&&diy.st[sel]){const g=stGeom(diy.st[sel]);b=[g.x,g.y,g.w,g.h]}
   if(b){x.save();x.strokeStyle='#eca440';x.lineWidth=8;x.setLineDash([24,16]);x.strokeRect(b[0]-10,b[1]-10,b[2]+20,b[3]+20);x.restore()}}
