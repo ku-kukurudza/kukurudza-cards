@@ -328,7 +328,7 @@ function draw(){const x=$('prev').getContext('2d'),c=preview();still(x,c,true);i
   if(b){x.save();x.strokeStyle='#eca440';x.lineWidth=8;x.setLineDash([24,16]);x.strokeRect(b[0]-10,b[1]-10,b[2]+20,b[3]+20);x.restore()}}
 function btn(r,t,f,dis,cls='chip'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=t;b.disabled=!!dis;b.onclick=f;r.append(b);return b}
 function selbar(){const r=$('selbar');r.innerHTML='';const h=$('hint');
-  if(mode==='tpl'){h.textContent='Шаблон не редагується: впиши ім\'я та побажання праворуч.';return}
+  if(mode==='tpl'){h.textContent='Шаблон не редагується: впиши ім\'я та побажання.';return}
   btn(r,'↶ Скасувати',undo,!hist.length).title='Ctrl+Z / ⌘Z';
   if(sel==='title'){btn(r,'Менше',edit(()=>diy.ts=Math.min(2,diy.ts+1)),diy.ts>=2);btn(r,'Більше',edit(()=>diy.ts=Math.max(0,diy.ts-1)),diy.ts===0);
     btn(r,'Прибрати',edit(()=>{diy.t=TNONE;sel=-1}))}
