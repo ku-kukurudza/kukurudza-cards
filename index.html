@@ -38,7 +38,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 #prev{touch-action:none;cursor:grab}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;margin-top:10px}
 .side{position:sticky;top:12px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 12px}.side .stage{max-width:230px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:static;padding:0}.side .stage{max-width:300px}}
 .chip{font:500 15px/1.2 Roboto,system-ui,sans-serif;min-height:44px;padding:10px 14px;background:var(--card);color:var(--ink);border:0;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--corn);color:#302e2d}
 .chip:focus-visible,.sw:focus-visible,.tpl:focus-visible,.st:focus-visible{outline:4px solid var(--denim);outline-offset:3px}
