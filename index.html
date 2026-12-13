@@ -446,7 +446,7 @@ $('openbtn').onclick=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudio
   $('open').hidden=true;$('snd').hidden=!AC;play(view)};
 $('replay').onclick=()=>play(view);
 
-const KEYHASH='0d30edea40dfcc6ce232db723ded00163b5eee234279a7c973e5cb56f32fefe4';
+const KEYHASH='';
 const okKey=()=>{if(!KEYHASH||inFrame)return true;try{return localStorage.getItem('kk-team')===KEYHASH}catch(e){return false}};
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function route(){const h=location.hash.slice(1);stopAnim();
