@@ -2,4 +2,4 @@
 
 Статичний сайт: листівку збирають у браузері, а всі дані листівки зберігаються лише в посиланні.
 
-Сайт: https://kulbabkaaa.github.io/kukurudza-cards/
+Сайт: https://ku-kukurudza.github.io/kukurudza-cards/
