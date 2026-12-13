@@ -335,7 +335,7 @@ function selbar(){const r=$('selbar');r.innerHTML='';const h=$('hint');
   else if(sel>=0&&diy.st[sel]){const s=diy.st[sel];
     btn(r,'Менше',edit(()=>s[3]=Math.max(0,s[3]-1)),s[3]===0);btn(r,'Більше',edit(()=>s[3]=Math.min(SIZES.length-1,s[3]+1)),s[3]===SIZES.length-1);
     btn(r,'Наперед',edit(()=>{diy.st.push(diy.st.splice(sel,1)[0]);sel=diy.st.length-1}),sel===diy.st.length-1);btn(r,'Прибрати',edit(()=>{diy.st.splice(sel,1);sel=-1}))}
-  h.textContent=sel===-1?'Торкнись стікера чи напису на листівці, щоб посунути, змінити розмір або прибрати.':'Тягни, щоб посунути. Delete прибирає вибране.'}
+  h.textContent=sel===-1?'Торкнись стікера чи напису на листівці, щоб посунути, змінити розмір або прибрати.':'Тягни, щоб посунути. Кнопки під листівкою змінюють розмір або прибирають.'+(matchMedia('(pointer:fine)').matches?' Клавіша Delete теж прибирає вибране.':'')}
 function sync(){$('m-tpl').setAttribute('aria-pressed',mode==='tpl');$('m-diy').setAttribute('aria-pressed',mode==='diy');
   $('pane-tpl').hidden=mode!=='tpl';$('pane-diy').hidden=mode!=='diy';$('prev').style.cursor=mode==='diy'?'grab':'default';
   for(const b of $('tpls').children)b.setAttribute('aria-pressed',+b.dataset.i===tplI);
