@@ -198,16 +198,16 @@ const sid=n=>ST.findIndex(s=>s.id===n),li=k=>LK.indexOf(k),pi=k=>PK.indexOf(k);
 const DIYL=['checker','snow','frame','grid','night','plain','lights','gifts'].map(li);
 // card: {l,p,t,ts(0..2 size, 3 none),fx(1 snow,2 stars),name,msg,st:[[i|"TEXT",x,y,s]]}
 const TPL=[
- {l:li('checker'),p:pi('classic'),t:0,ts:0,fx:1,st:[[sid('tree'),540,630,4]]},
- {l:li('arch'),p:pi('classic'),t:0,ts:0,fx:0,st:[[sid('tree'),540,625,4]]},
- {l:li('arch'),p:pi('denim'),t:1,ts:0,fx:1,st:[[sid('heart'),540,620,4]]},
- {l:li('film'),p:pi('corn'),t:2,ts:0,fx:2,st:[[sid('camera'),540,640,4]]},
- {l:li('lights'),p:pi('sky'),t:5,ts:0,fx:3,st:[]},
- {l:li('gifts'),p:pi('pink'),t:4,ts:0,fx:2,st:[]},
- {l:li('night'),p:pi('denim'),t:2,ts:0,fx:3,st:[[sid('firework'),280,580,2],[sid('firework'),810,540,2],[sid('clock'),560,690,3]]},
- {l:li('snow'),p:pi('mint'),t:3,ts:0,fx:1,st:[[sid('snowflake'),540,580,4],[sid('mitten'),240,760,1],[sid('cocoa'),850,760,1]]},
- {l:li('grid'),p:pi('cream'),t:1,ts:0,fx:2,st:[[sid('candle'),300,620,3],[sid('candy'),560,640,2],[sid('hat'),800,590,2],['HO-HO-HO!',540,800,3]]},
- {l:li('frame'),p:pi('pink'),t:0,ts:0,fx:1,st:[[sid('cocoa'),230,470,1],[sid('star'),520,450,0],[sid('gift'),830,500,1],[sid('candy'),390,640,1],[sid('bell'),700,610,1],[sid('snowflake'),170,750,0],[sid('holly'),560,780,0],[sid('mitten'),880,760,1]]},
+ {l:li('checker'),p:pi('classic'),t:0,ts:0,fx:1,st:[[sid('gift'),285,640,2],[sid('tree'),540,640,2],[sid('star'),795,640,2]]},
+ {l:li('arch'),p:pi('classic'),t:0,ts:0,fx:0,st:[[sid('bell'),335,640,2],[sid('tree'),540,640,2],[sid('candle'),745,640,2]]},
+ {l:li('arch'),p:pi('denim'),t:1,ts:0,fx:1,st:[[sid('star'),335,640,2],[sid('heart'),540,640,2],[sid('snowflake'),745,640,2]]},
+ {l:li('film'),p:pi('corn'),t:2,ts:0,fx:2,st:[[sid('clapper'),285,640,2],[sid('camera'),540,640,2],[sid('popcorn'),795,640,2]]},
+ {l:li('lights'),p:pi('sky'),t:5,ts:0,fx:3,st:[[sid('snowflake'),285,560,1],[sid('tree'),540,560,1],[sid('star'),795,560,1]]},
+ {l:li('gifts'),p:pi('pink'),t:4,ts:0,fx:2,st:[[sid('heart'),285,470,1],[sid('bell'),540,470,1],[sid('candy'),795,470,1]]},
+ {l:li('night'),p:pi('denim'),t:2,ts:0,fx:3,st:[[sid('firework'),285,640,2],[sid('clock'),540,640,2],[sid('firework'),795,640,2]]},
+ {l:li('snow'),p:pi('mint'),t:3,ts:0,fx:1,st:[[sid('mitten'),285,640,2],[sid('snowflake'),540,640,2],[sid('cocoa'),795,640,2]]},
+ {l:li('grid'),p:pi('cream'),t:1,ts:0,fx:2,st:[[sid('candle'),285,640,2],[sid('candy'),540,640,2],[sid('hat'),795,640,2]]},
+ {l:li('frame'),p:pi('pink'),t:0,ts:0,fx:1,st:[[sid('cocoa'),285,640,2],[sid('gift'),540,640,2],[sid('holly'),795,640,2]]},
 ];
 const CHARS=new Set(A.atlas.g.map(g=>g[0]));
 const INTRO='Kukurudza production вітає вас із Новим роком та Різдвом! Нехай зимові свята несуть тепло та надію у кожну родину!\n\nНам пощастило мати вас у колі близьких друзів, яким так і хочеться надіслати святкову листівку:';
