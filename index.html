@@ -129,7 +129,6 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
         <label for="from">Від кого</label>
         <input type="text" id="from" maxlength="28" placeholder="Наприклад: Анна" autocomplete="off">
         <div class="btns"><button class="b" id="make">Створити посилання</button></div>
-        <p class="tip"><a href="#bulk" class="link" style="font-size:14px">Потрібно багато іменних листівок одразу?</a></p>
         <p class="tip" id="need" hidden>Впишіть ім'я та побажання, щоб їх було видно на листівці.</p>
       </div>
     </div>
@@ -172,26 +171,6 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 40px
       </div>
       <p style="text-align:center;margin-top:22px;color:var(--soft);font-size:15px">Збережіть листівку як відео й поділіться у сторіз, відмітивши @kukurudza_production</p>
       <p style="text-align:center;margin-top:8px"><button class="link" id="save2" hidden>Зберегти картинку</button></p>
-    </div>
-  </section>
-
-  <section class="view" id="v-bulk">
-    <button class="link" id="bulk-back" style="margin:4px 0 10px">← До конструктора</button>
-    <h2>Багато листівок одразу</h2>
-    <p>Вставте список: одна людина в рядку. Можна просто імена, а можна скопіювати колонки з таблиці: <b>ім'я</b>, <b>побажання</b>, <b>від кого</b>, <b>номер шаблону</b>. Порожні поля візьмуться із загальних налаштувань нижче.</p>
-    <label for="bk-list">Список</label>
-    <textarea id="bk-list" rows="8" placeholder="Світлано&#10;Андрію	Дякуємо за класний рік разом!	Аня з Kukurudza	7&#10;Пані Ольго"></textarea>
-    <div class="two" style="margin-top:0;gap:24px">
-      <div><label for="bk-msg">Побажання для всіх</label><textarea id="bk-msg" maxlength="180" rows="3">Хай 2027 буде теплим, світлим і повним класних зйомок!</textarea></div>
-      <div><label for="bk-from">Від кого</label><input type="text" id="bk-from" maxlength="28" value="Kukurudza" autocomplete="off">
-        <label>Шаблон</label><div class="row" id="bk-tpl"></div></div>
-    </div>
-    <div class="btns"><button class="b" id="bk-go">Створити посилання</button></div>
-    <div id="bk-out" hidden>
-      <p id="bk-sum" style="font-weight:700;margin-top:26px"></p>
-      <div class="btns"><button class="b alt" id="bk-copy">Скопіювати все для таблиці</button><button class="link" id="bk-csv">Завантажити файл CSV</button></div>
-      <p class="tip" style="margin-top:6px">«Скопіювати все» копіює дві колонки, ім'я та посилання. Вставте в Google Таблицю чи Excel, і вони стануть на свої місця.</p>
-      <div style="overflow-x:auto"><table class="bk" id="bk-table"></table></div>
     </div>
   </section>
 
@@ -495,7 +474,6 @@ function stat(path,title,ev){try{if(!GC||GC.startsWith('__')||inFrame||/^(localh
 const okKey=()=>{if(!KEYHASH||inFrame)return true;try{return localStorage.getItem('kk-team')===KEYHASH}catch(e){return false}};
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function route(){const h=location.hash.slice(1);stopAnim();
-  if(h==='bulk'){if(okKey()){await ready;bulkView()}else show('locked');return}
   if(/^(to|t|msg|from)=/.test(h)){await ready;const q=new URLSearchParams(h);const ti=Math.min(TPL.length,Math.max(1,parseInt(q.get('t'))||1))-1;
     const c={...TPL[ti],st:TPL[ti].st.map(x=>[...x]),name:(q.get('to')||'').slice(0,28),msg:(q.get('msg')||'').slice(0,180),from:(q.get('from')||'').slice(0,28)};
     $('back').hidden=true;$('pass').hidden=$('bad-home').hidden=!okKey();if(!pvSent){pvSent=1;stat('/card','Листівка (отримувач)')}openCard(c);return}
@@ -503,20 +481,6 @@ async function route(){const h=location.hash.slice(1);stopAnim();
   if(h[0]==='k'&&KEYHASH){let good=false;try{good=(await sha(h.slice(1)))===KEYHASH}catch(e){}
     if(good){try{localStorage.setItem('kk-team',KEYHASH)}catch(e){}history.replaceState(null,'',location.pathname+location.search);maker();return}show('locked');return}
   if(okKey()){if(backTo==='share'&&shared){backTo=null;await ready;still($('prev2').getContext('2d'),shared,false);show('share')}else maker()}else show('locked')}
-let bkT=0,bkRes=[];
-function bulkView(){chipRow('bk-tpl',TPL.map((_,i)=>String(i+1)),i=>i===bkT,i=>{bkT=i;bulkView()});show('bulk')}
-$('bulk-back').onclick=()=>{location.hash=''};
-$('bk-go').onclick=async()=>{await ready;const dm=$('bk-msg').value.trim(),df=$('bk-from').value.trim();bkRes=[];
-  for(const raw of $('bk-list').value.split(/\r?\n/)){if(!raw.trim())continue;const f=raw.split(/\t|\s*[|;]\s*/).map(x=>x.trim());
-    const ti=Math.min(TPL.length,Math.max(1,parseInt(f[3])||bkT+1))-1;
-    const c={...TPL[ti],st:TPL[ti].st.map(x=>[...x]),name:f[0].slice(0,28),msg:(f[1]||dm).slice(0,180),from:(f[2]||df).slice(0,28)};
-    bkRes.push([c.name,site()+'#'+await encode(c)])}
-  const t=$('bk-table');t.innerHTML='';bkRes.forEach(([n,u])=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=n;const b=document.createElement('td');b.className='u';b.textContent=u;
-    const c=document.createElement('td');const bt=document.createElement('button');bt.className='chip';bt.type='button';bt.textContent='Копіювати';bt.onclick=async()=>{try{await navigator.clipboard.writeText(u);bt.textContent='Скопійовано!'}catch(e){}};c.append(bt);tr.append(a,b,c);t.append(tr)});
-  $('bk-sum').textContent=bkRes.length?'Готово, посилань: '+bkRes.length:'Список порожній';$('bk-out').hidden=!bkRes.length;stat('bulk-created','Масово створено посилань: '+bkRes.length,1)};
-$('bk-copy').onclick=async()=>{const txt=bkRes.map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);$('bk-copy').textContent='Скопійовано!';setTimeout(()=>$('bk-copy').textContent='Скопіювати все для таблиці',1500)}catch(e){}};
-$('bk-csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='\ufeff'+['Кому,Посилання',...bkRes.map(r=>r.map(q).join(','))].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='kukurudza-cards-links.csv';a.click()};
 addEventListener('hashchange',route);let pvSent=0;if(!/^#([cy]|(to|t|msg|from)=)/.test(location.hash)){pvSent=1;stat('/','Конструктор')}
 try{document.fonts.ready.then(()=>{if($('v-make').classList.contains('on'))draw()})}catch(e){}
 route();
