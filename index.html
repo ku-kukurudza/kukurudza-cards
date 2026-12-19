@@ -467,7 +467,7 @@ $('openbtn').onclick=()=>{stat('card-opened','Отримувач відкрив 
 $('replay').onclick=()=>play(view);
 
 const KEYHASH='';
-const GC='';
+const GC='ku-kukurudza';
 function stat(path,title,ev){try{if(!GC||GC.startsWith('__')||inFrame||/^(localhost|127\.|file)/.test(location.hostname||'file'))return;
   const q=new URLSearchParams({p:path,t:title||path,r:ev?'':document.referrer,s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});if(ev)q.set('e','true');
   const im=new Image();im.src='https://'+GC+'.goatcounter.com/count?'+q}catch(e){}}
