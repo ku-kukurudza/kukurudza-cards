@@ -73,7 +73,8 @@ button.b:focus-visible{outline:4px solid var(--denim);outline-offset:8px}
 .out{margin-top:14px}.out input{font-size:14px}
 .tip{font-size:14px;color:var(--soft);margin-top:18px}
 .open{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
-.open[hidden]{display:none}
+.open[hidden]{display:none!important}
+[hidden]{display:none!important}
 .gift{width:96px;height:96px;image-rendering:pixelated;animation:bob 1s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .snd{position:absolute;right:8px;top:8px;font:700 12px/1 Pixeloid,monospace;background:#302e2dcc;color:#efe6da;border:0;padding:10px 12px;cursor:pointer;min-height:36px}
